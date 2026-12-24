@@ -362,6 +362,11 @@ function ElasticCursor() {
     jellyRef.current.style.width = loadingPercent * 2 + "vw";
   }, [loadingPercent]);
 
+  // Loading is done but the mouse has not moved yet: hide the bar. The first move shows the cursor.
+  useEffect(() => {
+    if (!isLoading && !cursorMoved && jellyRef.current) jellyRef.current.style.opacity = "0";
+  }, [isLoading, cursorMoved]);
+
   useTicker(render, isLoading || !cursorMoved || isMobile || isBlogPost);
   if (isMobile || isBlogPost) return null;
 
